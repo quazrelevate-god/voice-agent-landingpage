@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Story mode: concept preview</title>
+<style>
+@import url('https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Inter:wght@400;500&display=swap');
+:root{--bg:#0A0A0B;--s:#121214;--s2:#1B1B1D;--text:#F4F1EB;--mut:#A9A6A0;--faint:#8F8D88;--a:255 138 76;--a3:#FFA066;--a6:#C9410F;--a9:#2A1306;--line:rgba(244,241,235,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#000;font-family:'General Sans','Inter',system-ui,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+#film{position:relative;width:1280px;height:720px;overflow:hidden;background:var(--bg);opacity:0}
+.abs{position:absolute;inset:0}
+.kick,.lab,.eyebrow{font-family:'Oswald','General Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+
+/* ---- scene A: the page before the stories ---- */
+#sA .aInner{position:absolute;left:96px;top:230px}
+#sA .eyebrow{font-size:14px;color:var(--a3);margin-bottom:18px}
+#sA h1{font-size:84px;line-height:.98;font-weight:500;letter-spacing:-.025em;transform-origin:0 50%}
+#sA p{margin-top:26px;font-size:18px;color:var(--mut)}
+#sA .hint{position:absolute;left:96px;bottom:110px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--faint)}
+
+/* ---- stage ---- */
+#glow{position:absolute;left:30%;top:85%;width:1300px;height:760px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,110,30,.55),rgba(200,70,12,.22) 55%,transparent 100%);opacity:0;filter:blur(6px)}
+.pane{position:absolute;inset:0}
+.left{position:absolute;left:96px;top:116px;width:380px}
+.kick{font-size:13px;color:var(--faint);margin-bottom:6px}
+.clock{display:flex;align-items:baseline;gap:10px;line-height:1;margin-bottom:18px;overflow:hidden;padding-bottom:6px}
+.ct{font-size:104px;font-weight:500;letter-spacing:-.035em;display:inline-block}
+.ap{font-size:34px;color:var(--a3);font-weight:500}
+.left h2{font-size:30px;line-height:1.1;font-weight:500;letter-spacing:-.015em;margin-bottom:14px}
+.sit{font-size:15px;line-height:1.5;color:var(--mut);margin-bottom:18px}
+.pill{display:inline-block;border:1px solid rgba(244,241,235,.3);border-radius:999px;padding:4px 12px;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.1em;color:var(--mut)}
+.right{position:absolute;left:520px;top:100px;width:664px;height:500px}
+.chat{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;-webkit-mask-image:linear-gradient(transparent 0,#000 12%);mask-image:linear-gradient(transparent 0,#000 12%)}
+.inner{display:flex;flex-direction:column;gap:10px}
+.bub,.typing{display:none}
+.bub{border-radius:16px;padding:13px 16px;font-size:15.5px;line-height:1.45}
+.bub.caller{align-self:flex-start;max-width:78%;background:var(--s2);border:1px solid var(--line);color:#d8d5cf}
+.bub.maya{align-self:flex-end;max-width:94%;background:var(--a9);border:1px solid rgb(var(--a)/.32)}
+.who{display:flex;align-items:center;gap:8px;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.12em;color:var(--a3);margin-bottom:5px}
+.who.c{color:var(--faint)}
+.av{width:22px;height:22px;border-radius:50%;background:var(--a6);display:grid;place-items:center}
+.eq{display:inline-flex;gap:2px;align-items:center;height:14px;margin-left:4px}
+.eq u{display:block;width:2.5px;height:4px;border-radius:2px;background:var(--a3);text-decoration:none}
+.live .eq u{animation:eq .7s ease-in-out infinite}
+.live .eq u:nth-child(2){animation-delay:.12s}.live .eq u:nth-child(3){animation-delay:.24s}.live .eq u:nth-child(4){animation-delay:.36s}
+@keyframes eq{0%,100%{height:3px}50%{height:14px}}
+.note{margin-top:10px;padding-top:9px;border-top:1px solid rgb(var(--a)/.2);font-size:13px;color:var(--a3)}
+.note b{font-weight:600}
+.typing{align-self:flex-end;gap:5px;padding:13px 16px;border-radius:16px;background:var(--a9);border:1px solid rgb(var(--a)/.32)}
+.typing b{width:7px;height:7px;border-radius:50%;background:var(--a3);display:block;animation:dot 1s infinite}
+.typing b:nth-child(2){animation-delay:.15s}.typing b:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+.ba{position:absolute;left:0;right:0;top:70px;display:grid;grid-template-columns:1fr 1fr;gap:16px;opacity:0}
+.bcard{border-radius:18px;padding:22px;font-size:16.5px;line-height:1.5;min-height:260px}
+.bcard .lab{font-size:12px;margin-bottom:14px}
+.bcard.w{background:var(--s);border:1px solid var(--line);color:var(--mut)}
+.bcard.w .lab{color:var(--faint)}
+.bcard.w p{text-decoration:line-through;text-decoration-color:rgba(244,241,235,.28)}
+.bcard.m{background:var(--a9);border:1px solid rgb(var(--a)/.4);color:var(--text);box-shadow:0 0 70px -20px rgb(var(--a)/.6)}
+.bcard.m .lab{color:var(--a3)}
+
+/* rail */
+#rail{position:absolute;left:34px;top:0;bottom:0;opacity:0}
+#rline{position:absolute;left:5px;top:154px;width:2px;height:344px;background:rgba(244,241,235,.14)}
+#rfill{position:absolute;left:5px;top:154px;width:2px;height:344px;background:var(--a3);transform-origin:0 0;transform:scaleY(0)}
+.rt{position:absolute;left:0;display:flex;align-items:center;gap:12px;font-size:12px;color:var(--faint);font-family:'Oswald',sans-serif;letter-spacing:.08em}
+.rt i{display:block;width:12px;height:12px;border-radius:50%;background:#2a2a2c;border:2px solid var(--bg);margin-left:0}
+.rt span{display:none}
+.rt.on i{background:var(--a3);box-shadow:0 0 0 5px rgb(var(--a)/.2)}
+
+/* sweep line */
+#sweep{position:absolute;top:0;bottom:0;left:0;width:3px;opacity:0;z-index:40;background:linear-gradient(transparent,#FFA066 30%,#FFA066 70%,transparent);box-shadow:0 0 40px 10px rgb(var(--a)/.65)}
+
+/* nav */
+#nav{position:absolute;top:16px;left:90px;right:90px;height:52px;border-radius:999px;border:1px solid rgba(244,241,235,.14);background:rgba(18,18,20,.72);backdrop-filter:blur(18px);z-index:60;display:flex;align-items:center;padding:0 8px 0 22px;font-size:14px;color:var(--mut)}
+#nav .logo{font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px;font-size:15px}
+#nav .logo svg{width:16px;height:16px}
+#nav .full,#nav .compact{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;padding:0 8px 0 22px}
+#nav .full .links{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:30px}
+#nav .full .btn,#nav .compact .snd{margin-left:auto;background:#F4F1EB;color:#0A0A0B;border-radius:999px;padding:9px 18px;font-weight:500}
+#nav .compact{opacity:0}
+#nav .compact .mid{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;font-family:'Oswald',sans-serif;letter-spacing:.12em;font-size:12.5px;text-transform:uppercase;color:var(--mut)}
+#nav .compact .mid .dot{width:8px;height:8px;border-radius:50%;background:var(--a6);box-shadow:0 0 0 4px rgb(var(--a)/.25);animation:dot 1.4s infinite}
+#nav .compact .mid b{color:var(--text);font-weight:500}
+#nav .compact .snd{display:flex;align-items:center;gap:8px;background:rgba(244,241,235,.1);color:var(--text);padding:8px 14px 8px 12px}
+#nav .compact .snd .eq u{background:var(--a3)}
+#nav .compact .snd .eq{display:inline-flex}
+#nav .compact .snd .eq u{animation:eq .7s infinite}
+#nav .compact .snd .eq u:nth-child(2){animation-delay:.15s}#nav .compact .snd .eq u:nth-child(3){animation-delay:.3s}
+
+/* scroll UI */
+#sb{position:absolute;right:12px;top:96px;width:4px;height:520px;border-radius:4px;background:rgba(244,241,235,.1);z-index:55}
+#thumb{position:absolute;left:0;top:0;width:4px;height:70px;border-radius:4px;background:var(--a3);box-shadow:0 0 14px rgb(var(--a)/.7)}
+#mouse{position:absolute;right:38px;bottom:34px;width:24px;height:38px;border-radius:12px;border:2px solid rgba(244,241,235,.35);z-index:55}
+#wheel{position:absolute;left:50%;top:7px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:var(--a3)}
+
+/* iris + ring */
+#iris{position:absolute;inset:0;background:#000;z-index:70;pointer-events:none;--r:1100px;-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 2px));mask-image:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 2px))}
+#ring{position:absolute;inset:0;z-index:75;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0}
+.rb{position:relative;width:104px;height:104px;border-radius:50%;background:var(--a6);display:grid;place-items:center;animation:shake .5s infinite}
+.rb svg{width:44px;height:44px}
+.rb::before,.rb::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--a3);animation:rip 1.4s ease-out infinite}
+.rb::after{animation-delay:.7s}
+@keyframes rip{from{transform:scale(1);opacity:.8}to{transform:scale(2.6);opacity:0}}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+#ring .t1{font-family:'Oswald',sans-serif;letter-spacing:.2em;font-size:14px;color:var(--a3);text-transform:uppercase}
+#ring .t2{font-size:44px;font-weight:500;letter-spacing:-.02em}
+
+/* light section that follows */
+#sC{position:absolute;inset:0;background:#F5F2EC;color:#151515;border-radius:28px 28px 0 0;z-index:30;box-shadow:0 -30px 80px rgba(0,0,0,.5)}
+#sC .in{position:absolute;left:96px;top:150px}
+#sC .eyebrow{font-size:14px;color:#C2410C;margin-bottom:16px}
+#sC h2{font-size:64px;line-height:1;font-weight:500;letter-spacing:-.025em;max-width:760px}
+#sC p{margin-top:18px;font-size:19px;color:#54514B}
+#sC .steps{display:flex;gap:18px;margin-top:44px}
+#sC .st{width:200px;height:110px;border-radius:18px;background:#fff;border:1px solid rgba(20,20,20,.1);padding:18px;font-size:16px;font-weight:500}
+#sC .st small{display:block;color:#C2410C;font-family:'Oswald',sans-serif;letter-spacing:.14em;font-size:12px;margin-bottom:8px}
+
+/* caption */
+#cap{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:12px;padding:9px 22px 9px 10px;border-radius:999px;background:rgba(10,10,11,.88);border:1px solid rgba(244,241,235,.16);font-size:17px;white-space:nowrap;backdrop-filter:blur(10px);opacity:0}
+#cap .n{width:28px;height:28px;border-radius:50%;background:var(--a6);display:grid;place-items:center;font-weight:600;font-size:14px}
+#tag{position:absolute;left:18px;bottom:20px;z-index:90;font-family:'Oswald',sans-serif;letter-spacing:.14em;font-size:11px;color:var(--faint);text-transform:uppercase}
+
+/* end card */
+#end{position:absolute;inset:0;z-index:95;background:rgba(10,10,11,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
+#end h3{font-size:62px;font-weight:500;letter-spacing:-.025em;margin-bottom:8px}
+#end .sub{font-size:18px;color:var(--mut);margin-bottom:34px}
+#end ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 48px;font-size:19px;max-width:860px}
+#end li{display:flex;gap:12px;align-items:flex-start}
+#end li i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--a6);display:grid;place-items:center;font-style:normal;font-size:13px;margin-top:2px}
+#end .foot{margin-top:38px;font-size:14px;color:var(--faint)}
+</style>
+</head>
+<body>
+<div id="film">
+  <div id="sb"><div id="thumb"></div></div>
+  <div id="mouse"><div id="wheel"></div></div>
+
+  <div id="nav">
+    <div class="full">
+      <div class="logo"><svg viewBox="0 0 16 16"><path d="M3 14 8.5 2h2.2L5.2 14z" fill="#F4F1EB"/><path d="M9 14l3.6-8h2L11 14z" fill="#FFA066"/></svg>QuazrElevate</div>
+      <div class="links"><span>Stories</span><span>How it works</span><span>Earlier work</span><span>FAQ</span></div>
+      <div class="btn">Book your audit &rarr;</div>
+    </div>
+    <div class="compact">
+      <div class="logo"><svg viewBox="0 0 16 16"><path d="M3 14 8.5 2h2.2L5.2 14z" fill="#F4F1EB"/><path d="M9 14l3.6-8h2L11 14z" fill="#FFA066"/></svg>QuazrElevate</div>
+      <div class="mid"><span class="dot"></span>Example calls <b id="cnt">1 / 5</b></div>
+      <div class="snd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F4F1EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>Sound on <span class="eq"><u></u><u></u><u></u></span></div>
+    </div>
+  </div>
+
+  <section id="sA" class="abs">
+    <div class="aInner">
+      <div class="eyebrow">Stories</div>
+      <h1 id="aH">Five calls.<br>One working day.</h1>
+      <p>Follow Maya through a day on the line.</p>
+    </div>
+    <div class="hint">Keep scrolling</div>
+  </section>
+
+  <section id="stage" class="abs">
+    <div id="glow"></div>
+    <div id="rail"><div id="rline"></div><div id="rfill"></div></div>
+    <div id="panes"></div>
+  </section>
+
+  <section id="sC">
+    <div class="in">
+      <div class="eyebrow">How it works</div>
+      <h2>It does not sound human by accident.</h2>
+      <p>Four weeks, start to live. You are in all four.</p>
+      <div class="steps"><div class="st"><small>01</small>Listen</div><div class="st"><small>02</small>Train</div><div class="st"><small>03</small>Deploy</div></div>
+    </div>
+  </section>
+
+  <div id="sweep"></div>
+  <div id="iris"></div>
+  <div id="ring">
+    <div class="rb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div>
+    <div class="t1">Incoming call</div>
+    <div class="t2">9:40 pm</div>
+  </div>
+
+  <div id="cap"><span class="n">1</span><span class="tx">&nbsp;</span></div>
+  <div id="tag">Concept preview &middot; placeholder example calls</div>
+
+  <div id="end">
+    <h3>Story mode</h3>
+    <div class="sub">One pinned stage. Your scroll is the playback.</div>
+    <ul>
+      <li><i>&#10003;</i><span>Screen locks in: nothing scrolls past the viewer</span></li>
+      <li><i>&#10003;</i><span>Scroll plays the call, message by message</span></li>
+      <li><i>&#10003;</i><span>One flick snaps to the next call and time of day</span></li>
+      <li><i>&#10003;</i><span>Sound on with demo calls, real ones drop in later</span></li>
+      <li><i>&#10003;</i><span>Progress rail, arrow keys and a skip button</span></li>
+      <li><i>&#10003;</i><span>Phones work the same; reduced-motion gets a calm list</span></li>
+    </ul>
+    <div class="foot">Concept preview. Nothing is on the live site yet.</div>
+  </div>
+</div>
+
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const WAVE = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg>';
+
+const CH = [
+  { time:'9:40', ap:'pm', title:'The enquiry nobody was there for', sit:'The office closed at six. A serious buyer finally has time to call.',
+    lines:[
+      ['maya','Hi, thanks for calling. I am Maya, the assistant here. The team has gone home for the day, but I can help you right now.','Picks up on the first ring, after hours'],
+      ['caller','We are planning an order well above what we usually place. I need to understand how this works.'],
+      ['maya','Roughly how big is the order, and when do you need to decide by?','Qualifies before it pitches'],
+      ['caller','Two or three times our usual. We want to finalise this month.'],
+      ['maya','That is one for the senior team. I can put you with Ruban tomorrow at nine thirty.','Books the meeting before the caller hangs up']],
+    before:'A missed call, and a callback at eleven the next morning, after two competitors have already spoken to them.',
+    after:'A booked meeting, and a team that starts the day already knowing the size and the deadline.' },
+  { time:'11:15', ap:'am', title:'\u201CWhat does this cost?\u201D', sit:'The caller wants a price before anything else.',
+    lines:[['caller','What does this cost?'],['maya','Happy to cover that. Roughly how many calls does your team take in a week?','Answers the price, learns the call volume']],
+    tm:[[null,1.0],[1.5,2.2]] },
+  { time:'12:30', ap:'pm', title:'\u201CAm I talking to a person?\u201D', sit:'Halfway through, the caller asks the question every caller asks.',
+    lines:[['caller','Wait, am I talking to a person?'],['maya','No, I am an assistant, and I am happy to help right now. Shall we carry on?','An honest answer in the first second']],
+    tm:[[null,1.0],[1.5,2.2]] },
+  { time:'3:00', ap:'pm', title:'The handoff', sit:'The caller is ready, but wants a person to go through the terms.',
+    lines:[['caller','I would like a person to go through the terms.'],['maya','Of course. Ruban is free now, and he already has your order size and deadline.','Hands over with a full summary']],
+    tm:[[null,1.0],[1.5,2.2]] },
+  { time:'6:00', ap:'pm', title:'The follow-up that happens', sit:'At noon a caller asked to be called after five.',
+    lines:[['maya','Hi, you asked for a call after five. Is now a good time?','Calls back exactly when it was promised'],['caller','Yes, go ahead.']],
+    tm:[[0.8,1.5],[null,2.7]] }
+];
+const GLOW = [{x:'22%',y:'88%',o:.34},{x:'42%',y:'82%',o:.46},{x:'70%',y:'72%',o:.55},{x:'62%',y:'60%',o:.5},{x:'30%',y:'66%',o:.4}];
+const T0 = [6.3, 16.2, 19.8, 23.4, 27.0]; // chapter starts (ch1 = chat start)
+
+// ---------- build ----------
+const rail = $('#rail');
+CH.forEach((c,i)=>{ const d=document.createElement('div'); d.className='rt'; d.style.top=(148+i*86)+'px'; d.innerHTML='<i></i><span>'+c.time+' '+c.ap+'</span>'; rail.appendChild(d); });
+const ticks = [...rail.querySelectorAll('.rt')];
+
+const panes = CH.map((c,i)=>{
+  const p=document.createElement('div'); p.className='pane'; p.style.zIndex=10+i;
+  p.innerHTML='<div class="left"><div class="kick">Story '+(i+1)+' of 5</div><div class="clock"><span class="ct">'+c.time+'</span><span class="ap">'+c.ap+'</span></div><h2>'+c.title+'</h2><p class="sit">'+c.sit+'</p><span class="pill">Example call</span></div><div class="right"><div class="chat"><div class="inner"></div></div></div>';
+  const inner=p.querySelector('.inner'); const items=[];
+  c.lines.forEach(l=>{
+    let typing=null;
+    if(l[0]==='maya'){ typing=document.createElement('div'); typing.className='typing'; typing.innerHTML='<b></b><b></b><b></b>'; inner.appendChild(typing); }
+    const b=document.createElement('div'); b.className='bub '+l[0];
+    b.innerHTML = l[0]==='maya'
+      ? '<div class="who"><span class="av">'+WAVE+'</span>MAYA<span class="eq"><u></u><u></u><u></u><u></u></span></div><div class="tx">'+l[1]+'</div>'+(l[2]?'<div class="note">\u2726 <b>What Maya just did:</b> '+l[2]+'</div>':'')
+      : '<div class="who c">CALLER</div><div class="tx">'+l[1]+'</div>';
+    inner.appendChild(b); items.push({b,typing,who:l[0]});
+  });
+  let ba=null;
+  if(c.before){ ba=document.createElement('div'); ba.className='ba'; ba.innerHTML='<div class="bcard w"><div class="lab">Without Maya</div><p>'+c.before+'</p></div><div class="bcard m"><div class="lab">With Maya</div><p>'+c.after+'</p></div>'; p.querySelector('.right').appendChild(ba); }
+  $('#panes').appendChild(p);
+  return {p,inner,items,ba,left:p.querySelector('.left'),chat:p.querySelector('.chat'),ct:p.querySelector('.ct')};
+});
+
+// ---------- timeline ----------
+const tl = gsap.timeline({paused:true, defaults:{ease:'power3.out'}});
+gsap.set('#sC',{yPercent:100});
+gsap.set('#stage',{opacity:0});
+gsap.set('#iris',{'--r':'1100px'});
+gsap.set(panes.slice(1).map(x=>x.p),{opacity:1, clipPath:'inset(0 100% 0 0)'});
+gsap.set('#glow',{opacity:0});
+
+let capN=0;
+function cap(t,text){ capN++; const n=capN;
+  tl.to('#cap',{opacity:0,y:8,duration:.2,ease:'power1.in'},t-.2);
+  tl.call(()=>{ $('#cap .n').textContent=n; $('#cap .tx').textContent=text; },null,t);
+  tl.fromTo('#cap',{opacity:0,y:8},{opacity:1,y:0,duration:.35},t);
+}
+function pulse(t){
+  tl.fromTo('#wheel',{y:0,opacity:1},{y:10,opacity:0,duration:.4,ease:'power1.in'},t);
+  tl.fromTo('#mouse',{borderColor:'rgba(244,241,235,.35)'},{borderColor:'#FFA066',duration:.18,yoyo:true,repeat:1},t);
+}
+function show(el,t,disp){ tl.call(()=>{ const inner=el.parentElement; const before=inner.offsetHeight; el.style.display=disp; const d=inner.offsetHeight-before; if(d>0) gsap.fromTo(inner,{y:d},{y:0,duration:.55,ease:'power3.out'}); gsap.fromTo(el,{opacity:0,scale:.96,y:10},{opacity:1,scale:1,y:0,duration:.5,ease:'power3.out'}); },null,t); }
+function say(pn,idx,tTyping,tSay){
+  const it=pn.items[idx];
+  if(it.typing && tTyping!=null){ show(it.typing,tTyping,'flex'); }
+  tl.call(()=>{
+    const inner=pn.inner; const before=inner.offsetHeight;
+    if(it.typing) it.typing.style.display='none';
+    pn.items.forEach(x=>x.b.classList.remove('live'));
+    it.b.style.display='block'; if(it.who==='maya') it.b.classList.add('live');
+    const d=inner.offsetHeight-before;
+    if(d>0) gsap.fromTo(inner,{y:d},{y:0,duration:.55,ease:'power3.out'});
+    gsap.fromTo(it.b,{opacity:0,scale:.96,y:10},{opacity:1,scale:1,y:0,duration:.5,ease:'power3.out'});
+  },null,tSay);
+  pulse(tSay);
+}
+function setActive(i,t){
+  tl.call(()=>{ ticks.forEach((x,k)=>x.classList.toggle('on',k===i)); $('#cnt').textContent=(i+1)+' / 5'; },null,t);
+  tl.to('#rfill',{scaleY:i/4,duration:.7,ease:'power2.inOut'},t);
+}
+function glowTo(i,t){ const g=GLOW[i]; tl.to('#glow',{left:g.x,top:g.y,opacity:g.o,duration:1.2,ease:'power2.inOut'},t); }
+
+// film fade in + scene A (0 – 2.2)
+tl.to('#film',{opacity:1,duration:.5,ease:'none'},0);
+tl.fromTo('#sA .aInner > *',{y:36,opacity:0},{y:0,opacity:1,duration:.9,stagger:.12},.35);
+tl.fromTo('#sA .hint',{opacity:0},{opacity:1,duration:.6},1.0);
+tl.to('#aH',{scale:1.07,duration:2.4,ease:'power1.in'},.9);
+tl.to('#thumb',{y:446,duration:33,ease:'none'},.3);
+pulse(.8); pulse(1.3); pulse(1.8);
+cap(.45,'You scroll down to the stories section');
+
+// iris closes on a ringing phone (2.2 – 5.0)
+cap(2.4,'The screen closes in on a ringing phone, like an incoming call');
+tl.to('#iris',{'--r':'0px',duration:.9,ease:'power3.in'},2.2);
+tl.to('#ring',{opacity:1,duration:.3,ease:'none'},3.05);
+tl.fromTo('#ring .t2',{y:16,opacity:0},{y:0,opacity:1,duration:.5},3.1);
+tl.set('#sA',{opacity:0},3.15);
+tl.set('#stage',{opacity:1},3.15);
+tl.to('#ring',{opacity:0,duration:.25,ease:'none'},4.85);
+tl.to('#iris',{'--r':'1100px',duration:1.0,ease:'power3.out'},4.95);
+
+// stage opens (5.0 – 6.3)
+cap(5.35,'Story mode opens. The page stops scrolling and the day begins');
+tl.to('#nav .full',{opacity:0,duration:.4,ease:'none'},5.2);
+tl.to('#nav .compact',{opacity:1,duration:.4,ease:'none'},5.4);
+tl.to('#rail',{opacity:1,duration:.6},5.5);
+glowTo(0,5.0);
+setActive(0,5.6);
+tl.fromTo(panes[0].left.children,{y:34,opacity:0},{y:0,opacity:1,duration:.8,stagger:.1},5.4);
+tl.fromTo(panes[0].ct,{yPercent:70,opacity:0},{yPercent:0,opacity:1,duration:.7},5.5);
+
+// chapter 1 – the scroll plays the call
+cap(7.0,'Every scroll plays the call: messages appear, Maya types, key notes pop up');
+const ch1=panes[0];
+const t1=[[6.3,7.1],[null,8.6],[9.3,10.1],[null,11.4],[12.1,12.9]];
+t1.forEach((tt,k)=>say(ch1,k,tt[0],tt[1]));
+// contrast cards
+cap(13.9,'Each call ends with the contrast: without Maya, and with Maya');
+tl.to(ch1.chat,{opacity:0,y:-20,duration:.45,ease:'power2.in'},13.9);
+tl.fromTo(ch1.ba.children[0],{x:-60,opacity:0},{x:0,opacity:1,duration:.7},14.3);
+tl.fromTo(ch1.ba.children[1],{x:60,opacity:0},{x:0,opacity:1,duration:.7},14.45);
+tl.set(ch1.ba,{opacity:1},14.3);
+
+// chapters 2 – 5: one flick snaps the next call in
+for(let i=1;i<5;i++){
+  const T=T0[i], P=panes[i], prev=panes[i-1];
+  if(i===1) cap(T+.1,'One flick and the next call snaps in, and the clock moves through the day');
+  pulse(T);
+  tl.set('#sweep',{opacity:1,left:-10},T);
+  tl.to('#sweep',{left:1290,duration:.9,ease:'power2.inOut'},T);
+  tl.to('#sweep',{opacity:0,duration:.15,ease:'none'},T+.85);
+  tl.to(P.p,{clipPath:'inset(0 0% 0 0)',duration:.9,ease:'power2.inOut'},T);
+  tl.to(prev.p,{opacity:.0,x:-50,filter:'blur(6px)',duration:.9,ease:'power2.inOut'},T);
+  tl.fromTo(P.left.children,{y:30,opacity:0},{y:0,opacity:1,duration:.7,stagger:.08},T+.35);
+  tl.fromTo(P.ct,{yPercent:80,opacity:0},{yPercent:0,opacity:1,duration:.6},T+.45);
+  setActive(i,T+.3);
+  glowTo(i,T);
+  const tm=CH[i].tm;
+  tm.forEach((tt,k)=>say(P,k,tt[0]==null?null:T+tt[0],T+tt[1]));
+}
+// exit: the stories slide away, the page carries on (30.6 – 33.4)
+cap(30.9,'After the last call the stories slide away and the page carries on');
+pulse(30.6); pulse(31.1);
+tl.to('#rail',{opacity:0,duration:.4},30.7);
+tl.to('#stage',{scale:.93,filter:'brightness(.45)',duration:1.1,ease:'power2.inOut'},30.8);
+tl.to('#sC',{yPercent:0,duration:1.1,ease:'power3.inOut'},30.8);
+tl.to('#nav .compact',{opacity:0,duration:.4,ease:'none'},31.5);
+tl.to('#nav .full',{opacity:1,duration:.4,ease:'none'},31.7);
+tl.fromTo('#sC .in > *',{y:30,opacity:0},{y:0,opacity:1,duration:.7,stagger:.1},31.8);
+
+// end card
+tl.to('#cap',{opacity:0,duration:.3},33.2);
+tl.to('#end',{opacity:1,duration:.6,ease:'none'},33.6);
+tl.fromTo('#end h3, #end .sub',{y:24,opacity:0},{y:0,opacity:1,duration:.6,stagger:.1},33.8);
+tl.fromTo('#end li',{y:20,opacity:0},{y:0,opacity:1,duration:.5,stagger:.18},34.4);
+tl.fromTo('#end .foot',{opacity:0},{opacity:1,duration:.6},36.2);
+tl.call(()=>{ window.__filmDone=true; },null,39.5);
+tl.to({}, {duration:.01}, 39.6);
+
+window.__tl = tl;
+window.__play = ()=>{ window.__playStart = Date.now(); tl.play(0); };
+const qs = new URLSearchParams(location.search);
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(()=>{
+  setTimeout(()=>{
+    window.__filmReady = true;
+    if(qs.has('t')){ tl.time(parseFloat(qs.get('t')), false); }
+    else if(!qs.has('manual')){ window.__play(); }
+  }, 600);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1139 @@
+/* The font sheets are linked from the document head (see routes/__root.tsx)
+   so they download alongside this file instead of after it. */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-mint: var(--mint);
+  --color-mint-foreground: var(--mint-foreground);
+  --color-surface-alt: var(--surface-alt);
+  --color-success: var(--success);
+  --font-display: 'General Sans', system-ui, sans-serif;
+  --font-condensed: 'Oswald', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  /* `sans` stays mapped so inherited Tailwind defaults pick up the body face. */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.98 0.005 75);
+  --foreground: oklch(0.15 0.01 60);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0.01 60);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0.01 60);
+  --primary: oklch(0.42 0.04 55);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.95 0.01 70);
+  --secondary-foreground: oklch(0.42 0.04 55);
+  --muted: oklch(0.95 0.01 70);
+  --muted-foreground: oklch(0.48 0.03 60);
+  --accent: oklch(0.88 0.06 70);
+  --accent-foreground: oklch(0.28 0.06 55);
+  --destructive: oklch(0.6 0.18 25);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.92 0.01 70);
+  --input: oklch(0.92 0.01 70);
+  --ring: oklch(0.42 0.04 55);
+  --mint: oklch(0.88 0.06 70);
+  --mint-foreground: oklch(0.28 0.06 55);
+  --surface-alt: oklch(0.95 0.01 70);
+  --success: oklch(0.78 0.14 75);
+  --chart-1: oklch(0.42 0.04 55);
+  --chart-2: oklch(0.55 0.10 60);
+  --chart-3: oklch(0.78 0.14 75);
+  --chart-4: oklch(0.88 0.06 70);
+  --chart-5: oklch(0.95 0.01 70);
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.15 0.01 60);
+  --sidebar-primary: oklch(0.42 0.04 55);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.95 0.01 70);
+  --sidebar-accent-foreground: oklch(0.42 0.04 55);
+  --sidebar-border: oklch(0.92 0.01 70);
+  --sidebar-ring: oklch(0.42 0.04 55);
+}
+
+.dark {
+  --background: oklch(0.15 0.01 60);
+  --foreground: oklch(0.93 0.005 70);
+  --card: oklch(0.20 0.01 60);
+  --card-foreground: oklch(0.93 0.005 70);
+  --popover: oklch(0.20 0.01 60);
+  --popover-foreground: oklch(0.93 0.005 70);
+  --primary: oklch(0.78 0.14 75);
+  --primary-foreground: oklch(0.12 0.01 60);
+  --secondary: oklch(0.24 0.01 60);
+  --secondary-foreground: oklch(0.78 0.14 75);
+  --muted: oklch(0.24 0.01 60);
+  --muted-foreground: oklch(0.60 0.02 60);
+  --accent: oklch(0.30 0.04 55);
+  --accent-foreground: oklch(0.85 0.06 70);
+  --destructive: oklch(0.55 0.18 25);
+  --destructive-foreground: oklch(0.95 0.01 25);
+  --border: oklch(0.28 0.01 60);
+  --input: oklch(0.28 0.01 60);
+  --ring: oklch(0.78 0.14 75);
+  --mint: oklch(0.30 0.04 55);
+  --mint-foreground: oklch(0.85 0.06 70);
+  --surface-alt: oklch(0.22 0.01 60);
+  --success: oklch(0.78 0.14 75);
+  --chart-1: oklch(0.78 0.14 75);
+  --chart-2: oklch(0.55 0.10 60);
+  --chart-3: oklch(0.78 0.14 75);
+  --chart-4: oklch(0.30 0.04 55);
+  --chart-5: oklch(0.22 0.01 60);
+  --sidebar: oklch(0.18 0.01 60);
+  --sidebar-foreground: oklch(0.93 0.005 70);
+  --sidebar-primary: oklch(0.78 0.14 75);
+  --sidebar-primary-foreground: oklch(0.12 0.01 60);
+  --sidebar-accent: oklch(0.24 0.01 60);
+  --sidebar-accent-foreground: oklch(0.78 0.14 75);
+  --sidebar-border: oklch(0.28 0.01 60);
+  --sidebar-ring: oklch(0.78 0.14 75);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-muted-foreground);
+  }
+}
+
+/* ── Keyframes ── */
+
+@keyframes float-orb {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-45%, -55%) scale(1.1); }
+}
+
+@keyframes ripple-burst {
+  from { transform: scale(0); opacity: 0.8; }
+  to { transform: scale(4); opacity: 0; }
+}
+
+@keyframes slide-up-number {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fade-up-blur {
+  from { transform: translateY(16px); opacity: 0; filter: blur(4px); }
+  to { transform: translateY(0); opacity: 1; filter: blur(0); }
+}
+
+@keyframes draw-ring {
+  from { stroke-dashoffset: 283; }
+}
+
+@keyframes check-draw {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes spring-up {
+  0% { transform: translateY(100%); }
+  60% { transform: translateY(-4%); }
+  80% { transform: translateY(1%); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes spring-down {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { filter: drop-shadow(0 0 6px var(--color-primary)); opacity: 1; }
+  50% { filter: drop-shadow(0 0 18px var(--color-primary)); opacity: 0.85; }
+}
+
+@keyframes page-enter {
+  from { opacity: 0; filter: blur(4px); transform: translateY(8px); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+
+@keyframes bounce-check {
+  0% { transform: scale(0.6); opacity: 0; }
+  50% { transform: scale(1.15); }
+  70% { transform: scale(0.95); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slide-reveal {
+  from { opacity: 0; max-height: 0; margin-top: 0; padding-top: 0; }
+  to { opacity: 1; max-height: 60px; margin-top: 0.75rem; padding-top: 0.75rem; }
+}
+
+@keyframes subtle-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--color-accent); }
+  50% { box-shadow: 0 0 0 6px transparent; }
+}
+
+/* ── Animation utilities ── */
+
+.animate-fade-up-blur {
+  animation: fade-up-blur 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-up-number {
+  animation: slide-up-number 400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-draw-ring {
+  animation: draw-ring 1000ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-check-draw {
+  animation: check-draw 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-spring-up {
+  animation: spring-up 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+.animate-page-enter {
+  animation: page-enter 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-bounce-check {
+  animation: bounce-check 400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-reveal {
+  animation: slide-reveal 250ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-subtle-pulse {
+  animation: subtle-pulse 2.5s ease-in-out infinite;
+}
+
+.scroll-revealed {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  filter: blur(0) !important;
+}
+
+
+/* ──────────────────────────────────────────────────────────────
+   LANDING PAGE  ·  near-black + ember orange
+   One accent, one radius system. Dark by default, with one light section
+   (.theme-light) to break the run, and warm glows at the edges.
+   ────────────────────────────────────────────────────────────── */
+:root {
+  /* Typography */
+  --font-display: 'General Sans', system-ui, sans-serif;
+  --font-condensed: 'Oswald', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* Neutrals, near-black to bone */
+  --bg: #0A0A0B;
+  --surface: #121214;
+  --surface-2: #1B1B1D;
+  --line: rgb(244 241 235 / 0.09);
+  --text: #F4F1EB;
+  --text-muted: #A9A6A0;
+  /* Caption and meta copy. Clears 4.5:1 on both --bg and --surface. */
+  --text-faint: #8F8D88;
+  --ghost: rgb(244 241 235 / 0.05);
+
+  /* Form control edges. --line alone is far under the 3:1 WCAG 1.4.11 floor
+     for the boundary of an interactive control. */
+  --line-strong: rgb(244 241 235 / 0.38);
+
+  /* Ember orange, the only accent. The *-rgb tokens are the same colours as bare
+     channels, so glows and tinted borders can set their own alpha. */
+  --accent-rgb: 255 138 76;
+  --glow-rgb: 255 110 30;
+  --glow-deep-rgb: 200 70 12;
+  --bg-rgb: 10 10 11;
+  --nav-rgb: 18 18 20;
+  --text-rgb: 244 241 235;
+  --accent-900: #2A1306;
+  --accent-700: #B93A0F;
+  --accent-600: #C9410F;
+  --accent-300: #FFA066;
+
+  /* Accent as TEXT is always --accent-300. --accent-700/900 are fills only. */
+
+  /* Panels and radius */
+  --panel: rgb(244 241 235 / 0.03);
+  --r-panel: 0.75rem;
+  --r-control: 999px;
+  /* Fields keep a soft rectangle. A pill input reads as a search box. */
+  --r-field: 0.5rem;
+}
+
+/* One light section, to break the dark run. Every landing section reads its
+   colours from the tokens above, so re-pointing them here flips the whole
+   section without touching its markup. */
+.theme-light {
+  --bg: #F5F2EC;
+  --surface: #FFFFFF;
+  --surface-2: #EDE9E1;
+  --line: rgb(20 20 20 / 0.1);
+  --line-strong: rgb(20 20 20 / 0.45);
+  --text: #151515;
+  --text-muted: #54514B;
+  --text-faint: #6A6760;
+  --accent-900: #FFE9DB;
+  --accent-300: #C2410C;
+}
+
+/* Warm glow around a framed element, as on the device frame in the reference. */
+.glow-frame {
+  box-shadow:
+    0 0 0 1px rgb(var(--accent-rgb) / 0.16),
+    0 24px 100px -28px rgb(var(--glow-rgb) / 0.35);
+}
+
+/* The big contact panel: dark, with the glow rising from the bottom edge. */
+.cta-glow {
+  background:
+    radial-gradient(120% 85% at 50% 130%, rgb(var(--glow-rgb) / 0.9) 0%, rgb(var(--glow-deep-rgb) / 0.4) 36%, rgb(var(--bg-rgb) / 0) 68%),
+    var(--surface);
+}
+
+/* Ember bloom behind the hero subject. */
+.hero-glow {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  z-index: 1;
+  width: min(1200px, 130vw);
+  height: 82%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgb(var(--glow-rgb) / 0.62), rgb(var(--glow-deep-rgb) / 0.28) 52%, transparent 100%);
+  filter: blur(6px);
+}
+
+/* Reveal elements start hidden ONLY once the motion layer has loaded.
+   If JS never runs, the class is never added and everything stays visible. */
+.anim-ready [data-reveal] {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    will-change: auto;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.landing {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+.landing :focus-visible {
+  outline: 2px solid var(--accent-300);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Display type: General Sans 500, tight. */
+.landing h1,
+.landing h2,
+.landing h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+/* Section headings need a touch more leading than the hero. */
+.landing h2,
+.landing h3 {
+  line-height: 1.05;
+}
+
+/* Eyebrows and the wordmark: Oswald, wide and small. */
+.eyebrow {
+  font-family: var(--font-condensed);
+  font-weight: 400;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+}
+
+/* Buttons are pill shaped, display face, no glow. */
+.btn {
+  font-family: var(--font-display);
+  font-weight: 500;
+  border-radius: var(--r-control);
+  padding: 14px 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  line-height: 1;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn-primary {
+  background-color: var(--accent-700);
+  color: var(--text);
+}
+.btn-primary:hover {
+  background-color: var(--accent-600);
+}
+.btn-ghost {
+  background-color: transparent;
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+}
+.btn-ghost:hover {
+  background-color: var(--surface-2);
+}
+
+/* Film grain over the whole page. Fixed and pointer-events-none so it never
+   repaints on scroll, which is what makes grain expensive. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* The app shell wraps every route in `.animate-page-enter`, which finishes on
+   `filter: blur(0)`. A filter value other than `none` makes the element a
+   containing block for fixed-position descendants, and ScrollTrigger pins with
+   `position: fixed`. Left in place it silently breaks pinning on the landing
+   page, so the shell animation is switched off for that route only. */
+.animate-page-enter:has(.landing) {
+  animation: none;
+}
+
+html:has(.landing) body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* ── Hero scaffolding ──────────────────────────────────────── */
+
+/* Three columns marked by hairlines, plus one horizontal rule. Decorative, so
+   it sits behind everything and never takes pointer events. */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-grid span {
+  position: absolute;
+  background: var(--line);
+}
+.hero-grid .v {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+.hero-grid .h {
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+
+/* Each parallax layer is split in two: the outer box carries the scroll
+   transform, the inner one the pointer transform. Sharing a single element
+   would make the two tweens fight over the same `transform`. */
+.hero-ghost-layer,
+.hero-subject {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.hero-ghost-layer {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: clip;
+}
+.hero-subject {
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 14vh;
+}
+
+/* A scrim between the subject and the copy. The call sits bright against the
+   dark page and the copy is bone white, so this keeps the headline readable
+   where the two meet. Built from --bg, so it reads as the page receding
+   rather than as a tinted overlay. */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    /* The copy sits in the lower band, so the scrim is bottom weighted and
+       clears well below the subject. */
+    linear-gradient(
+      to top,
+      var(--bg) 0%,
+      rgb(var(--bg-rgb) / 0.9) 15%,
+      rgb(var(--bg-rgb) / 0.52) 31%,
+      rgb(var(--bg-rgb) / 0.12) 47%,
+      rgb(var(--bg-rgb) / 0) 60%
+    ),
+    /* A light left bias so the headline keeps its contrast. */
+    linear-gradient(
+      90deg,
+      rgb(var(--bg-rgb) / 0.5) 0%,
+      rgb(var(--bg-rgb) / 0.2) 34%,
+      rgb(var(--bg-rgb) / 0) 62%
+    );
+}
+
+/* The giant ghost wordmark, behind the subject. Centred by the flex parent so
+   no base transform competes with the parallax tweens. */
+.hero-ghost {
+  margin: 0;
+  user-select: none;
+  text-align: center;
+  font-family: var(--font-condensed);
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--ghost);
+  font-size: 23vw;
+  line-height: 0.8;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* Below 768px there is no parallax at all, and the subject sits in normal flow
+   above the copy rather than behind it. */
+@media (max-width: 767px) {
+  /* Below 768px the subject sits above the copy rather than behind it, so the
+     scrim has nothing to protect and would simply paint over it. */
+  .hero-scrim {
+    display: none;
+  }
+  .hero-subject {
+    position: static;
+    display: block;
+    padding-bottom: 0;
+    will-change: auto;
+  }
+  .hero-subject-inner {
+    will-change: auto;
+  }
+  .hero-ghost {
+    font-size: 40vw;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-ghost {
+    font-size: 32vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ghost-layer,
+  .hero-subject,
+  .hero-ghost-inner,
+  .hero-subject-inner {
+    will-change: auto;
+  }
+}
+
+/* ── The cord, as the page's section mark ──────────────────────
+   Pygmalion: the orange cord is the one living thing in the frame. Between
+   chapters it shows up as a short coil sitting on the hairline, so the cord
+   in the hero keeps threading down the page. The pinned comparison section
+   is excluded: while pinned its top edge sits at the top of the viewport,
+   which would leave half a coil hanging off the screen. */
+.landing section.border-t:not(#hear-it) {
+  position: relative;
+}
+.landing section.border-t:not(#hear-it)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 42px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+  padding: 0 12px;
+  box-sizing: content-box;
+  background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36.8 12.4'%3E%3Cpath d='M3.9 11.2 3.6 11.2 3.3 11.1 3.0 11.0 2.7 10.8 2.4 10.6 2.2 10.3 1.9 10.0 1.7 9.7 1.5 9.3 1.4 8.9 1.3 8.5 1.2 8.0 1.2 7.5 1.2 7.0 1.3 6.6 1.4 6.1 1.5 5.6 1.7 5.1 2.0 4.6 2.2 4.1 2.6 3.7 2.9 3.3 3.3 2.9 3.7 2.5 4.2 2.2 4.7 1.9 5.2 1.7 5.7 1.5 6.2 1.3 6.8 1.2 7.3 1.2 7.9 1.2 8.4 1.3 9.0 1.4 9.5 1.5 10.0 1.7 10.5 2.0 11.0 2.2 11.5 2.6 11.9 2.9 12.3 3.3 12.6 3.7 12.9 4.2 13.2 4.7 13.4 5.1 13.6 5.6 13.7 6.1 13.8 6.6 13.9 7.1 13.9 7.6 13.9 8.1 13.8 8.5 13.7 9.0 13.6 9.4 13.4 9.7 13.2 10.1 12.9 10.4 12.7 10.6 12.4 10.8 12.1 11.0 11.8 11.1 11.4 11.2 11.1 11.2 10.8 11.2 10.5 11.1 10.2 11.0 9.9 10.8 9.6 10.5 9.3 10.3 9.1 10.0 8.9 9.6 8.7 9.2 8.6 8.8 8.5 8.4 8.4 7.9 8.4 7.5 8.5 7.0 8.5 6.5 8.6 6.0 8.8 5.5 9.0 5.0 9.2 4.5 9.5 4.0 9.8 3.6 10.2 3.2 10.6 2.8 11.0 2.5 11.5 2.1 12.0 1.9 12.5 1.6 13.0 1.5 13.5 1.3 14.1 1.2 14.6 1.2 15.2 1.2 15.8 1.3 16.3 1.4 16.8 1.5 17.3 1.8 17.8 2.0 18.3 2.3 18.8 2.6 19.2 3.0 19.5 3.4 19.9 3.8 20.2 4.3 20.5 4.7 20.7 5.2 20.9 5.7 21.0 6.2 21.1 6.7 21.1 7.2 21.1 7.7 21.1 8.2 21.0 8.6 20.9 9.0 20.8 9.4 20.6 9.8 20.3 10.1 20.1 10.4 19.8 10.7 19.6 10.9 19.2 11.0 18.9 11.1 18.6 11.2 18.3 11.2 18.0 11.2 17.6 11.1 17.3 10.9 17.0 10.7 16.8 10.5 16.5 10.2 16.3 9.9 16.1 9.6 15.9 9.2 15.8 8.8 15.7 8.3 15.7 7.9 15.7 7.4 15.7 6.9 15.8 6.4 15.9 5.9 16.0 5.4 16.3 4.9 16.5 4.4 16.8 4.0 17.1 3.5 17.5 3.1 17.9 2.7 18.3 2.4 18.8 2.1 19.3 1.8 19.8 1.6 20.3 1.4 20.9 1.3 21.4 1.2 22.0 1.2 22.5 1.2 23.1 1.3 23.6 1.4 24.1 1.6 24.7 1.8 25.1 2.1 25.6 2.4 26.1 2.7 26.5 3.1 26.8 3.5 27.2 3.9 27.5 4.4 27.7 4.8 27.9 5.3 28.1 5.8 28.2 6.3 28.3 6.8 28.4 7.3 28.4 7.8 28.3 8.2 28.2 8.7 28.1 9.1 27.9 9.5 27.8 9.9 27.5 10.2 27.3 10.5 27.0 10.7 26.7 10.9 26.4 11.0 26.1 11.1 25.8 11.2 25.5 11.2 25.1 11.1 24.8 11.0 24.5 10.9 24.2 10.7 24.0 10.5 23.7 10.2 23.5 9.9 23.3 9.5 23.1 9.1 23.0 8.7 22.9 8.2 22.9 7.8 22.9 7.3 22.9 6.8 23.0 6.3 23.1 5.8 23.3 5.3 23.5 4.8 23.8 4.3 24.1 3.9 24.4 3.5 24.8 3.1 25.2 2.7 25.6 2.3 26.1 2.0 26.6 1.8 27.1 1.6 27.6 1.4 28.2 1.3 28.7 1.2 29.3 1.2 29.8 1.2 30.4 1.3 30.9 1.4 31.5 1.6 32.0 1.8 32.5 2.1 32.9 2.4 33.3 2.7 33.8 3.1 34.1 3.5 34.4 4.0 34.7 4.4 35.0 4.9 35.2 5.4 35.4 5.9 35.5 6.4 35.6 6.9 35.6 7.4 35.6 7.9 35.5 8.3 35.4 8.8 35.3 9.2 35.1 9.6 34.9 9.9 34.7 10.2 34.5 10.5 34.2 10.7 33.9 10.9 33.6 11.1 33.3 11.2 33.0 11.2' fill='none' stroke='%23FF8A4C' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 42px 14px no-repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   STORY MODE  ·  the pinned, scroll-played stage (components/landing/StoryMode)
+   Every moving part is driven by one GSAP timeline scrubbed by scroll.
+   ══════════════════════════════════════════════════════════════════════════ */
+.sm-stage { background: var(--bg); isolation: isolate; }
+
+.sm-glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  width: min(1300px, 170vw);
+  height: min(760px, 95svh);
+  background: radial-gradient(closest-side, rgb(var(--glow-rgb) / 0.55), rgb(var(--glow-deep-rgb) / 0.22) 55%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Wipe line that sweeps across between calls. */
+.sm-sweep {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+  width: 3px;
+  opacity: 0;
+  will-change: transform;
+  pointer-events: none;
+  background: linear-gradient(transparent, var(--accent-300) 30%, var(--accent-300) 70%, transparent);
+  box-shadow: 0 0 40px 10px rgb(var(--accent-rgb) / 0.65);
+}
+
+/* Layers for the "incoming call" opening. The title shrinks away on a circle,
+   the ring screen sits under it, and the call layer opens on a growing circle.
+   clip-path only, no masks or filters: those repaint the whole screen. */
+.sm-layer { position: absolute; inset: 0; z-index: 10; will-change: clip-path; }
+.sm-ringscreen {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  pointer-events: none;
+}
+.sm-ringui { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; opacity: 0; }
+
+.sm-ring-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 9999px;
+  color: #fff;
+  background: var(--accent-600);
+  animation: sm-shake 0.5s infinite;
+}
+.sm-ring-btn::before,
+.sm-ring-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid var(--accent-300);
+  animation: sm-ripple 1.4s ease-out infinite;
+}
+.sm-ring-btn::after { animation-delay: 0.7s; }
+@keyframes sm-ripple { from { transform: scale(1); opacity: 0.8; } to { transform: scale(2.6); opacity: 0; } }
+@keyframes sm-shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }
+
+/* One pane per story, stacked. Desktop: details left, call right. */
+.sm-pane {
+  will-change: transform;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.9rem;
+  padding: 6.4rem 1.25rem 4.6rem;
+}
+.sm-left { min-width: 0; }
+.sm-clock {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.15em;
+  line-height: 1;
+  font-family: var(--font-display);
+  font-size: 3.1rem;
+  letter-spacing: -0.035em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.sm-ap { margin-left: 0.4rem; font-size: 0.34em; letter-spacing: 0; color: var(--accent-300); }
+.sm-sit { display: none; }
+.sm-chatwrap { position: relative; min-height: 0; }
+.sm-chat {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent 0, #000 14%);
+  mask-image: linear-gradient(transparent 0, #000 14%);
+}
+.sm-stack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  will-change: transform;
+}
+.sm-line-in { padding-top: 0.65rem; }
+.sm-line.is-live .sm-av i { animation: sm-eq 0.7s ease-in-out infinite; }
+.sm-line.is-live .sm-av i:nth-child(2) { animation-delay: 0.14s; }
+.sm-line.is-live .sm-av i:nth-child(3) { animation-delay: 0.28s; }
+.sm-av { display: inline-flex; align-items: center; justify-content: center; gap: 1.5px; }
+.sm-av i { display: block; width: 2px; height: 4px; border-radius: 2px; background: currentColor; }
+@keyframes sm-eq { 0%, 100% { height: 3px; } 50% { height: 11px; } }
+
+/* Without / With Maya cards, shown at the end of each call. */
+.sm-ba {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  gap: 0.8rem;
+  visibility: hidden;
+  opacity: 0;
+}
+.sm-ba > div { border-radius: var(--r-panel); padding: 1.1rem 1.15rem; }
+
+/* Chapter rail. Dots down the left on desktop, segments along the top on phones. */
+.sm-rail {
+  position: absolute;
+  z-index: 30;
+  left: 1.25rem;
+  right: 1.25rem;
+  top: 4.9rem;
+  display: flex;
+  gap: 0.35rem;
+  opacity: 0;
+}
+.sm-dot {
+  flex: 1;
+  height: 0.3rem;
+  border-radius: 9999px;
+  background: rgb(var(--text-rgb) / 0.16);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.sm-dot[data-s="done"] { background: rgb(var(--accent-rgb) / 0.55); }
+.sm-dot[data-s="on"] { background: var(--accent-300); box-shadow: 0 0 0 4px rgb(var(--accent-rgb) / 0.18); }
+
+.sm-hud {
+  position: absolute;
+  z-index: 45;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0 1.25rem 1.1rem;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+.sm-chip {
+  align-items: center;
+  white-space: nowrap;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgb(var(--text-rgb) / 0.16);
+  background: rgb(var(--nav-rgb) / 0.92);
+  padding: 0.45rem 0.85rem;
+  color: var(--text);
+}
+.sm-mouse { position: relative; width: 1.1rem; height: 1.7rem; border-radius: 9999px; border: 2px solid rgb(var(--text-rgb) / 0.35); }
+.sm-mouse::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0.3rem;
+  width: 3px;
+  height: 0.4rem;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--accent-300);
+  animation: sm-wheel 1.4s ease-in infinite;
+}
+@keyframes sm-wheel { from { transform: translateY(0); opacity: 1; } to { transform: translateY(0.5rem); opacity: 0; } }
+
+@media (min-width: 1024px) {
+  .sm-pane {
+    grid-template-columns: minmax(18rem, 24rem) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 3.5rem;
+    padding: 6.75rem 6rem 5.5rem 7rem;
+  }
+  .sm-clock { font-size: 6.5rem; }
+  .sm-sit { display: block; }
+  .sm-ba { grid-template-columns: 1fr 1fr; align-content: center; gap: 1rem; }
+  .sm-ba > div { padding: 1.5rem; min-height: 15rem; }
+  .sm-rail {
+    left: 2.25rem;
+    right: auto;
+    top: 50%;
+    flex-direction: column;
+    gap: 3.25rem;
+    transform: translateY(-50%);
+  }
+  .sm-dot { flex: none; width: 0.8rem; height: 0.8rem; }
+  .sm-hud { padding: 0 6rem 1.4rem 7rem; }
+}
+
+/* Sits above the coil divider that peeks up from the next section. */
+#stories { position: relative; z-index: 2; }
+
+html:has(.landing) { scroll-behavior: auto; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   HERO CALL  ·  the "hear a call" player (components/landing/HeroCall)
+   ══════════════════════════════════════════════════════════════════════════ */
+/* The panel floats above the buttons rather than pushing them: growing the
+   hero would shove the headline off a screen-height hero and make the browser
+   scroll to keep the button in view. */
+.hero-cta { position: relative; }
+
+.hero-call-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgb(var(--accent-rgb) / 0.35);
+  background: rgb(var(--nav-rgb) / 0.75);
+  padding: 0.5rem 1.1rem 0.5rem 0.5rem;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.25s, transform 0.25s;
+}
+.hero-call-btn:hover { border-color: rgb(var(--accent-rgb) / 0.7); transform: translateY(-1px); }
+.hero-call-btn:focus-visible { outline: 2px solid var(--accent-300); outline-offset: 3px; }
+
+.hero-call-icon {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 9999px;
+  background: var(--accent-600);
+  color: #fff;
+}
+.hero-call[data-open] .hero-call-icon { animation: hc-pulse 1.8s ease-out infinite; }
+@keyframes hc-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(var(--accent-rgb) / 0.5); }
+  100% { box-shadow: 0 0 0 14px rgb(var(--accent-rgb) / 0); }
+}
+
+.hero-call-label { display: flex; flex-direction: column; text-align: left; line-height: 1.15; font-size: 0.875rem; font-weight: 500; }
+.hero-call-label small { margin-top: 2px; font-size: 0.6875rem; font-weight: 400; color: var(--text-faint); }
+
+/* Five bars that idle flat and dance while a line is playing. */
+.hero-eq { display: inline-flex; align-items: center; gap: 2px; height: 1rem; }
+.hero-eq i { display: block; width: 2px; height: 3px; border-radius: 2px; background: var(--accent-300); transition: height 0.3s; }
+.hero-eq[data-live] i { animation: hc-eq 0.75s ease-in-out infinite; }
+.hero-eq[data-live] i:nth-child(2) { animation-delay: 0.1s; }
+.hero-eq[data-live] i:nth-child(3) { animation-delay: 0.2s; }
+.hero-eq[data-live] i:nth-child(4) { animation-delay: 0.3s; }
+.hero-eq[data-live] i:nth-child(5) { animation-delay: 0.4s; }
+@keyframes hc-eq { 0%, 100% { height: 3px; } 50% { height: 15px; } }
+
+.hero-call-panel {
+  position: absolute;
+  bottom: calc(100% + 0.9rem);
+  left: 0;
+  z-index: 6;
+  width: min(27rem, 100%);
+  border-radius: var(--r-panel);
+  border: 1px solid rgb(var(--accent-rgb) / 0.28);
+  /* Opaque: it floats over the hero copy, and anything showing through reads
+     as a mistake rather than a panel. */
+  background: rgb(var(--nav-rgb) / 0.98);
+  box-shadow: 0 18px 50px -18px rgb(0 0 0 / 0.75);
+  padding: 0.95rem 1.05rem 1.05rem;
+  backdrop-filter: blur(12px);
+  animation: hc-in 0.35s ease-out both;
+}
+@keyframes hc-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.hero-call-rail { display: flex; gap: 3px; margin-bottom: 0.7rem; }
+.hero-call-rail span { flex: 1; height: 2px; border-radius: 2px; background: rgb(var(--text-rgb) / 0.14); transition: background 0.3s; }
+.hero-call-rail span[data-on] { background: var(--accent-300); }
+
+.hero-call-who { font-family: var(--font-display); font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.hero-call-text { margin-top: 0.3rem; font-size: 0.9375rem; line-height: 1.5; color: var(--text); min-height: 3rem; }
+.hero-call-note {
+  margin-top: 0.6rem;
+  border-top: 1px solid rgb(var(--accent-rgb) / 0.2);
+  padding-top: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--accent-300);
+}
+
+/* A line of proof under the hero buttons. */
+.hero-proof { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.1rem; font-size: 0.8125rem; color: var(--text-faint); }
+.hero-proof span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.hero-proof b { color: var(--text-muted); font-weight: 500; }
+.hero-proof i { display: block; width: 4px; height: 4px; border-radius: 9999px; background: var(--accent-600); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-eq[data-live] i,
+  .hero-call[data-open] .hero-call-icon { animation: none; }
+  .hero-call-panel { animation: none; }
+}
+
+/* Decorative layers (the ember bloom, the ghost wordmark, the story glow)
+   reach past the box that holds them. `overflow: hidden` clips them, but it
+   also makes that box a scroll container, and the browser will quietly scroll
+   a container sideways to bring a focused control into view, dragging the
+   whole layout across with it. `clip` clips the same way and never scrolls. */
+.landing .overflow-hidden { overflow: clip; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   HERO VISUAL  ·  the live call at the centre of the hero
+   (components/landing/HeroVisual). Transforms and opacity only.
+   ══════════════════════════════════════════════════════════════════════════ */
+.hv {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(64vh, 600px);
+  aspect-ratio: 1;
+  user-select: none;
+}
+
+/* Rings travelling outward: the call reaching the other end. */
+.hv-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1px solid rgb(var(--accent-rgb) / 0.45);
+  opacity: 0;
+  animation: hv-ripple 5.4s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+.hv-ring:nth-child(2) { animation-delay: 1.8s; }
+.hv-ring:nth-child(3) { animation-delay: 3.6s; }
+@keyframes hv-ripple {
+  0% { transform: scale(0.42); opacity: 0; }
+  12% { opacity: 0.5; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+/* The dial: a quiet outer track, a ring of ticks, and one travelling arc. */
+.hv-dial {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+}
+.hv-track { stroke: rgb(var(--text-rgb) / 0.07); stroke-width: 1; }
+.hv-ticks {
+  stroke: rgb(var(--accent-rgb) / 0.3);
+  stroke-width: 7;
+  stroke-dasharray: 1 13;
+  stroke-linecap: round;
+  transform-origin: 50% 50%;
+  animation: hv-spin 64s linear infinite;
+}
+.hv-arc {
+  stroke: var(--accent-300);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 150 855;
+  filter: drop-shadow(0 0 10px rgb(var(--accent-rgb) / 0.75));
+  transform-origin: 50% 50%;
+  animation: hv-spin 9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes hv-spin { to { transform: rotate(360deg); } }
+
+/* The core, and the voice inside it. */
+.hv-core {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  border: 1px solid rgb(var(--accent-rgb) / 0.4);
+  background:
+    radial-gradient(circle at 50% 38%, rgb(var(--glow-rgb) / 0.3), transparent 62%),
+    var(--surface);
+  box-shadow:
+    0 0 0 1px rgb(var(--bg-rgb) / 0.9),
+    0 0 90px -10px rgb(var(--accent-rgb) / 0.55),
+    inset 0 0 60px -22px rgb(var(--accent-rgb) / 0.9);
+  animation: hv-breathe 5.4s ease-in-out infinite;
+}
+@keyframes hv-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+}
+
+.hv-wave {
+  display: flex;
+  align-items: center;
+  gap: 5.5%;
+  width: 56%;
+  height: 34%;
+}
+.hv-wave i {
+  display: block;
+  flex: 1;
+  height: calc(var(--h) * 100%);
+  min-height: 8%;
+  border-radius: 9999px;
+  background: linear-gradient(var(--accent-300), var(--accent-600));
+  transform-origin: 50% 50%;
+  animation: hv-bar 1.9s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.17s);
+}
+@keyframes hv-bar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+/* While a call is actually playing, the picture keeps time with it. */
+.hv[data-live] .hv-wave i { animation-duration: 0.62s; }
+.hv[data-live] .hv-ring { animation-duration: 2.6s; }
+.hv[data-live] .hv-arc { animation-duration: 3.4s; }
+.hv[data-live] .hv-core { animation-duration: 2.2s; }
+
+@media (max-width: 767px) {
+  /* Clears the floating nav, which is fixed over the top of the hero. */
+  .hv { width: min(64vw, 280px); margin: 5rem auto 0; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hv { width: min(54vh, 420px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hv-ring { opacity: 0.22; transform: scale(1); }
+  .hv-ring,
+  .hv-ticks,
+  .hv-arc,
+  .hv-core,
+  .hv-wave i { animation: none; }
+}
+
+/* The three language buttons on the story card. */
+.sm-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  border-radius: 9999px;
+  border: 1px solid rgb(var(--accent-rgb) / 0.35);
+  background: var(--surface);
+  padding: 0.6rem 1.15rem;
+  color: var(--text);
+  transition: border-color 0.25s, background 0.25s, transform 0.25s;
+}
+.sm-lang:hover {
+  border-color: rgb(var(--accent-rgb) / 0.75);
+  background: var(--surface-2);
+  transform: translateY(-1px);
+}
+.sm-lang:focus-visible { outline: 2px solid var(--accent-300); outline-offset: 3px; }
+.sm-lang svg { color: var(--accent-300); }
+.sm-lang-native { font-size: 0.9375rem; font-weight: 500; line-height: 1.2; }
+.sm-lang-en {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
