@@ -161,7 +161,11 @@ function devServerFnErrorLogger() {
 }
 
 export default defineConfig(({ command, mode }) => {
-  const useCloudflare = command === "build";
+  // Cloudflare Workers is the default build target. Railway (and anything
+  // else that runs Node) needs a plain Node server instead, which is what
+  // TanStack Start emits when this plugin is left out. Set DEPLOY_TARGET=node
+  // in the environment to build for that.
+  const useCloudflare = command === "build" && process.env.DEPLOY_TARGET !== "node";
 
   // Load VITE_ env vars and define them for SSR
   const env = loadEnv(mode, process.cwd(), "VITE_");
